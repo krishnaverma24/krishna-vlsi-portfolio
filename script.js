@@ -83,42 +83,24 @@ const PROJECTS = {
 };
 
 /* ==========================================================================
-   [2] CHIP FLAIR CURSOR & LIVE LOCAL CLOCK
+   [2] SOFT AMBIENT CURSOR & LIVE IST CLOCK
 ========================================================================== */
 function initSoftCursor() {
     const aura = document.getElementById("cursor-aura");
     const dot = document.getElementById("cursor-dot-soft");
     if (!aura || window.matchMedia("(hover: none)").matches) return;
-    let mx = -300, my = -300, rx = -300, ry = -300, dx = -300, dy = -300, lastSpark = 0;
-
-    function spawnChipFlair(x, y) {
-        const spark = document.createElement("span");
-        spark.className = "chip-flair-spark";
-        spark.style.left = x + "px";
-        spark.style.top = y + "px";
-        document.body.appendChild(spark);
-        setTimeout(() => spark.remove(), 520);
-    }
-
+    let mx = -300, my = -300, rx = -300, ry = -300, dx = -300, dy = -300;
     window.addEventListener("pointermove", e => {
         mx = e.clientX;
         my = e.clientY;
         aura.style.opacity = "1";
         if (dot) dot.style.opacity = "1";
-        const now = performance.now();
-        if (now - lastSpark > 45) {
-            lastSpark = now;
-            spawnChipFlair(mx, my);
-        }
-        const overInteractive = !!e.target.closest("a, button, input, select, .proj-card, .cert-card");
-        if (dot) dot.classList.toggle("hovering", overInteractive);
     }, { passive: true });
-
     function tick() {
-        rx += (mx - rx) * 0.14;
-        ry += (my - ry) * 0.14;
-        dx += (mx - dx) * 0.34;
-        dy += (my - dy) * 0.34;
+        rx += (mx - rx) * 0.12;
+        ry += (my - ry) * 0.12;
+        dx += (mx - dx) * 0.28;
+        dy += (my - dy) * 0.28;
         aura.style.left = rx + "px";
         aura.style.top = ry + "px";
         if (dot) {
@@ -130,41 +112,26 @@ function initSoftCursor() {
     tick();
 }
 
-function getAutoSeason() {
-    const m = new Date().getMonth(); // 0=Jan .. 11=Dec
-    if (m === 10 || m === 11 || m === 0 || m === 1) return "winter";
-    if (m >= 2 && m <= 5) return "summer";
-    if (m >= 6 && m <= 8) return "monsoon";
-    return "autumn";
-}
-
 function updateClock() {
     const tEl = document.getElementById("clk-time");
     if (!tEl) return;
-    tEl.textContent = new Date().toLocaleTimeString(undefined, {
-        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true, timeZoneName: "short"
-    }).toUpperCase();
+    tEl.textContent = new Date().toLocaleTimeString("en-IN", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+    }).toUpperCase() + " IST";
 }
 setInterval(updateClock, 1000);
 updateClock();
 
 /* ==========================================================================
-   [3] SCROLL-MORPHING CHIP ROUTING BACKDROP + AUTO-SEASON ENGINE
+   [3] SCROLL-MORPHING CHIP ROUTING BACKDROP + ANIMATED SIGNAL PULSES
 ========================================================================== */
 const STAGE_STATE = {
     isLight: false,
-    seasonMode: "auto",      // "auto" | "winter" | "summer" | "monsoon" | "autumn" | "off"
-    activeSeason: getAutoSeason(),
+    snowOn: true,
     manualExplode: false,
     mouseX: 0.5,
     mouseY: 0.5
 };
-
-function applySeasonTheme(liveWeatherSeason = null) {
-    const s = liveWeatherSeason || getAutoSeason();
-    STAGE_STATE.activeSeason = s;
-    document.documentElement.setAttribute("data-season", s);
-}
 
 function initRoutingBackdrop() {
     const photos = [
@@ -217,21 +184,20 @@ function initRoutingBackdrop() {
         [168, 85, 247]   // M6 Violet
     ];
 
-    const pulses = Array.from({ length: 42 }, (_, i) => ({
+    const pulses = Array.from({ length: 28 }, (_, i) => ({
         t: Math.random(),
-        speed: 0.002 + Math.random() * 0.0032,
-        lane: i % 26,
+        speed: 0.0022 + Math.random() * 0.0028,
+        lane: i % 12,
         quad: i % 4,
         col: EDA_COLORS[i % EDA_COLORS.length]
     }));
 
-    const flakes = Array.from({ length: 115 }, (_, i) => ({
+    const flakes = Array.from({ length: 58 }, () => ({
         x: Math.random(),
         y: Math.random(),
-        r: i % 3 === 0 ? 2.4 + Math.random() * 2.0 : 1.2 + Math.random() * 1.4,
-        vy: 0.00055 + Math.random() * 0.0011,
-        sway: Math.random() * Math.PI * 2,
-        alpha: i % 3 === 0 ? 0.82 : 0.48
+        r: 1 + Math.random() * 2.0,
+        vy: 0.00042 + Math.random() * 0.0008,
+        sway: Math.random() * Math.PI * 2
     }));
 
     function resize() {
@@ -280,113 +246,103 @@ function initRoutingBackdrop() {
             // Central BGA Package & Silicon Die Coordinates (with gentle mouse parallax)
             const ox = (STAGE_STATE.mouseX - 0.5) * 18;
             const oy = (STAGE_STATE.mouseY - 0.5) * 14;
-            const bx = W * 0.58 + ox;
-            const by = H * 0.49 + oy;
-            const pkg = Math.min(W, H) * 0.31;
+            const bx = W * 0.60 + ox;
+            const by = H * 0.48 + oy;
+            const pkg = Math.min(W, H) * 0.27;
             const half = pkg / 2;
 
             // BGA Package Outer + Inner Silicon Die Frames
-            ctx.strokeStyle = `rgba(0, 229, 255, ${traceAlpha * 1.4})`;
-            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = `rgba(0, 229, 255, ${traceAlpha * 1.25})`;
+            ctx.lineWidth = 1.5;
             ctx.strokeRect(bx - half, by - half, pkg, pkg);
-            ctx.strokeStyle = `rgba(168, 85, 247, ${traceAlpha * 1.25})`;
-            ctx.strokeRect(bx - half * 0.58, by - half * 0.58, pkg * 0.58, pkg * 0.58);
+            ctx.strokeStyle = `rgba(168, 85, 247, ${traceAlpha * 1.1})`;
+            ctx.strokeRect(bx - half * 0.62, by - half * 0.62, pkg * 0.62, pkg * 0.62);
 
-            // Dense 18x18 Color-Coded BGA Ball Matrix
-            const gridN = 18;
-            const padSpan = pkg * 0.88;
+            // 10x10 Color-Coded BGA Ball Matrix
+            const gridN = 10;
+            const padSpan = pkg * 0.82;
             for (let gx = 0; gx < gridN; gx++) {
                 for (let gy = 0; gy < gridN; gy++) {
-                    if (gx > 5 && gx < 12 && gy > 5 && gy < 12) continue; // Inner die cavity
+                    if (gx > 2 && gx < 7 && gy > 2 && gy < 7) continue; // Inner die cavity
                     const px = bx - padSpan / 2 + (gx / (gridN - 1)) * padSpan;
                     const py = by - padSpan / 2 + (gy / (gridN - 1)) * padSpan;
-                    const col = EDA_COLORS[(gx * 2 + gy) % EDA_COLORS.length];
-                    ctx.fillStyle = `rgba(${col[0]}, ${col[1]}, ${col[2]}, ${traceAlpha * 1.55})`;
+                    const col = EDA_COLORS[(gx + gy) % EDA_COLORS.length];
+                    ctx.fillStyle = `rgba(${col[0]}, ${col[1]}, ${col[2]}, ${traceAlpha * 1.45})`;
                     ctx.beginPath();
-                    ctx.arc(px, py, 1.75, 0, Math.PI * 2);
+                    ctx.arc(px, py, 2.2, 0, Math.PI * 2);
                     ctx.fill();
                 }
             }
 
-            // Ultra-Dense 4-Quadrant Multi-Layer 45-deg BGA Escape Routing + Meanders
-            const lanes = 26;
+            // 4-Quadrant Multi-Layer 45-deg BGA Escape Routing + Bus Channels
+            const lanes = 12;
             for (let i = 0; i < lanes; i++) {
                 const col = EDA_COLORS[i % EDA_COLORS.length];
                 const t = (i / (lanes - 1)) - 0.5;
-                const spread = t * pkg * 0.92;
-                const fanOut = 42 + Math.abs(t) * 110;
-                ctx.strokeStyle = `rgba(${col[0]}, ${col[1]}, ${col[2]}, ${traceAlpha * 1.05})`;
-                ctx.lineWidth = 1.05;
+                const spread = t * pkg * 0.85;
+                const fanOut = 48 + Math.abs(t) * 80;
+                ctx.strokeStyle = `rgba(${col[0]}, ${col[1]}, ${col[2]}, ${traceAlpha})`;
+                ctx.lineWidth = 1.25;
 
-                // Left Escape Bus + Serpentine Meander
-                const ly = by + spread + t * 210;
+                // Left Escape Bus
                 ctx.beginPath();
                 ctx.moveTo(bx - half, by + spread);
-                ctx.lineTo(bx - half - fanOut, ly);
-                if (i % 4 === 0) {
-                    const mx = bx - half - fanOut - 40;
-                    ctx.lineTo(mx, ly); ctx.lineTo(mx - 8, ly - 7); ctx.lineTo(mx - 16, ly + 7); ctx.lineTo(mx - 24, ly);
-                }
-                ctx.lineTo(0, ly);
+                ctx.lineTo(bx - half - fanOut, by + spread + t * 140);
+                ctx.lineTo(0, by + spread + t * 140);
                 ctx.stroke();
-                drawVia(bx - half - fanOut, ly, 2.6, col, traceAlpha * 1.5);
+                drawVia(bx - half - fanOut, by + spread + t * 140, 3, col, traceAlpha * 1.4);
 
                 // Right Escape Bus
-                const ry = by + spread + t * 210;
                 ctx.beginPath();
                 ctx.moveTo(bx + half, by + spread);
-                ctx.lineTo(bx + half + fanOut, ry);
-                ctx.lineTo(W, ry);
+                ctx.lineTo(bx + half + fanOut, by + spread + t * 140);
+                ctx.lineTo(W, by + spread + t * 140);
                 ctx.stroke();
-                drawVia(bx + half + fanOut, ry, 2.6, col, traceAlpha * 1.5);
+                drawVia(bx + half + fanOut, by + spread + t * 140, 3, col, traceAlpha * 1.4);
 
                 // Top Escape Bus
-                const tx = bx + spread + t * 220;
                 ctx.beginPath();
                 ctx.moveTo(bx + spread, by - half);
-                ctx.lineTo(tx, by - half - fanOut);
-                ctx.lineTo(tx, 0);
+                ctx.lineTo(bx + spread + t * 150, by - half - fanOut);
+                ctx.lineTo(bx + spread + t * 150, 0);
                 ctx.stroke();
 
                 // Bottom Escape Bus
-                const btx = bx + spread + t * 220;
                 ctx.beginPath();
                 ctx.moveTo(bx + spread, by + half);
-                ctx.lineTo(btx, by + half + fanOut);
-                ctx.lineTo(btx, H);
+                ctx.lineTo(bx + spread + t * 150, by + half + fanOut);
+                ctx.lineTo(bx + spread + t * 150, H);
                 ctx.stroke();
             }
 
-            // 4 Satellite QFN / SRAM / PLL ICs in Corners
-            drawSatelliteIC(W * 0.12 + ox * 0.6, H * 0.22 + oy * 0.6, 92, 66, 8, traceAlpha);
-            drawSatelliteIC(W * 0.15 + ox * 0.6, H * 0.80 + oy * 0.6, 104, 72, 9, traceAlpha);
-            drawSatelliteIC(W * 0.88 + ox * 0.6, H * 0.20 + oy * 0.6, 84, 60, 7, traceAlpha);
-            drawSatelliteIC(W * 0.86 + ox * 0.6, H * 0.82 + oy * 0.6, 96, 68, 8, traceAlpha);
+            // Satellite QFN / SRAM ICs on Left Flank
+            drawSatelliteIC(W * 0.14 + ox * 0.6, H * 0.24 + oy * 0.6, 86, 62, 6, traceAlpha);
+            drawSatelliteIC(W * 0.18 + ox * 0.6, H * 0.78 + oy * 0.6, 98, 68, 7, traceAlpha);
 
             // Animated Multi-Color Data Packets Riding Escape Buses
             pulses.forEach(p => {
                 p.t = (p.t + p.speed) % 1;
                 const [r, g, b] = p.col;
                 const t = (p.lane / (lanes - 1)) - 0.5;
-                const spread = t * pkg * 0.92;
-                const fanOut = 42 + Math.abs(t) * 110;
+                const spread = t * pkg * 0.85;
+                const fanOut = 48 + Math.abs(t) * 80;
                 let px = bx, py = by;
                 if (p.quad === 0) {
                     const ex = bx - half - p.t * (bx - half);
                     px = ex;
-                    py = ex > bx - half - fanOut ? by + spread + ((bx - half - ex) / fanOut) * (t * 210) : by + spread + t * 210;
+                    py = ex > bx - half - fanOut ? by + spread + ((bx - half - ex) / fanOut) * (t * 140) : by + spread + t * 140;
                 } else if (p.quad === 1) {
                     const ex = bx + half + p.t * (W - (bx + half));
                     px = ex;
-                    py = ex < bx + half + fanOut ? by + spread + ((ex - (bx + half)) / fanOut) * (t * 210) : by + spread + t * 210;
+                    py = ex < bx + half + fanOut ? by + spread + ((ex - (bx + half)) / fanOut) * (t * 140) : by + spread + t * 140;
                 } else if (p.quad === 2) {
                     const ey = by - half - p.t * (by - half);
                     py = ey;
-                    px = ey > by - half - fanOut ? bx + spread + ((by - half - ey) / fanOut) * (t * 220) : bx + spread + t * 220;
+                    px = ey > by - half - fanOut ? bx + spread + ((by - half - ey) / fanOut) * (t * 150) : bx + spread + t * 150;
                 } else {
                     const ey = by + half + p.t * (H - (by + half));
                     py = ey;
-                    px = ey < by + half + fanOut ? bx + spread + ((ey - (by + half)) / fanOut) * (t * 220) : bx + spread + t * 220;
+                    px = ey < by + half + fanOut ? bx + spread + ((ey - (by + half)) / fanOut) * (t * 150) : bx + spread + t * 150;
                 }
                 ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${pulseAlpha})`;
                 ctx.beginPath();
@@ -394,56 +350,15 @@ function initRoutingBackdrop() {
                 ctx.fill();
             });
 
-            // Year-Round Seasonal Atmosphere Engine (Runs Silently in Background)
-            const season = STAGE_STATE.activeSeason;
-            if (season === "winter") {
+            // Subtle Winter Snowfall
+            if (STAGE_STATE.snowOn) {
+                ctx.fillStyle = STAGE_STATE.isLight ? "rgba(59, 130, 246, 0.25)" : "rgba(226, 242, 255, 0.42)";
                 flakes.forEach(f => {
                     f.y = (f.y + f.vy) % 1.02;
-                    f.x = (f.x + Math.sin(tickT + f.sway) * 0.00035 + 1) % 1;
-                    const x = f.x * W, y = f.y * H;
-                    ctx.fillStyle = STAGE_STATE.isLight
-                        ? `rgba(56, 189, 248, ${f.alpha * 0.55})`
-                        : `rgba(235, 246, 255, ${f.alpha})`;
+                    f.x = (f.x + Math.sin(tickT + f.sway) * 0.00025 + 1) % 1;
                     ctx.beginPath();
-                    ctx.arc(x, y, f.r, 0, Math.PI * 2);
+                    ctx.arc(f.x * W, f.y * H, f.r, 0, Math.PI * 2);
                     ctx.fill();
-                    if (f.r > 2.6) {
-                        ctx.fillStyle = STAGE_STATE.isLight
-                            ? "rgba(56, 189, 248, 0.14)"
-                            : "rgba(186, 230, 253, 0.22)";
-                        ctx.beginPath();
-                        ctx.arc(x, y, f.r * 2.3, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                });
-            } else if (season === "monsoon") {
-                ctx.strokeStyle = STAGE_STATE.isLight ? "rgba(13, 148, 136, 0.32)" : "rgba(45, 212, 191, 0.38)";
-                ctx.lineWidth = 1.15;
-                flakes.forEach(f => {
-                    f.y = (f.y + f.vy * 8.5) % 1.02;
-                    f.x = (f.x - 0.0012 + 1) % 1;
-                    ctx.beginPath();
-                    ctx.moveTo(f.x * W, f.y * H);
-                    ctx.lineTo(f.x * W - 5, f.y * H + 16);
-                    ctx.stroke();
-                });
-            } else if (season === "summer") {
-                ctx.fillStyle = STAGE_STATE.isLight ? "rgba(234, 88, 12, 0.22)" : "rgba(251, 146, 60, 0.34)";
-                flakes.forEach(f => {
-                    f.y = (f.y - f.vy * 0.8 + 1.02) % 1.02;
-                    f.x = (f.x + Math.cos(tickT + f.sway) * 0.0003 + 1) % 1;
-                    ctx.beginPath(); ctx.arc(f.x * W, f.y * H, f.r * 1.15, 0, Math.PI * 2); ctx.fill();
-                });
-            } else if (season === "autumn") {
-                ctx.fillStyle = STAGE_STATE.isLight ? "rgba(217, 119, 6, 0.28)" : "rgba(245, 158, 11, 0.42)";
-                flakes.forEach(f => {
-                    f.y = (f.y + f.vy * 1.4) % 1.02;
-                    f.x = (f.x + Math.sin(tickT * 1.3 + f.sway) * 0.0007 + 1) % 1;
-                    ctx.save();
-                    ctx.translate(f.x * W, f.y * H);
-                    ctx.rotate(tickT + f.sway);
-                    ctx.fillRect(-f.r, -f.r * 0.5, f.r * 2.2, f.r);
-                    ctx.restore();
                 });
             }
         }
@@ -1171,15 +1086,8 @@ function initHeroMacroChip() {
     const ann = document.getElementById("annotation");
     if (!macro || !hero) return;
 
-    // Scroll & Toggle Driven 3D Pitch + Exploded View Transition (like 3D Silicon Showcase)
-    let manual = false, kx = 0, ky = 0;
-    function applyMacroTransform() {
-        const s = Math.min(1, Math.max(0, window.scrollY / 380));
-        const pitch = s * 14 - ky * 5;
-        const yaw = -s * 8 + kx * 6;
-        const scale = 1 + s * 0.05;
-        macro.style.transform = `perspective(1350px) rotateX(${pitch.toFixed(2)}deg) rotateY(${yaw.toFixed(2)}deg) scale(${scale.toFixed(3)}) translate(${(kx * 10).toFixed(1)}px, ${(ky * 10 - s * 18).toFixed(1)}px)`;
-    }
+    // Scroll & Toggle Driven Photorealistic Exploded View Transition
+    let manual = false;
     function updateSpread() {
         const exploded = manual || (window.innerWidth > 1040 && window.scrollY > 36);
         macro.classList.toggle("separate", exploded);
@@ -1187,7 +1095,6 @@ function initHeroMacroChip() {
             expBtn.setAttribute("aria-pressed", String(exploded));
             expBtn.querySelector("span").textContent = exploded ? "Reassemble" : "Exploded View";
         }
-        applyMacroTransform();
     }
     window.addEventListener("scroll", updateSpread, { passive: true });
     if (expBtn) {
@@ -1203,11 +1110,11 @@ function initHeroMacroChip() {
     hero.addEventListener("pointermove", e => {
         if (e.pointerType !== "mouse" || window.innerWidth <= 1040) return;
         const r = macro.getBoundingClientRect();
-        kx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
-        ky = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
-        applyMacroTransform();
+        const kx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+        const ky = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+        macro.style.transform = `perspective(1400px) rotateX(${-ky * 4}deg) rotateY(${kx * 4}deg) translate(${kx * 10}px, ${ky * 10}px)`;
     });
-    hero.addEventListener("pointerleave", () => { kx = 0; ky = 0; applyMacroTransform(); });
+    hero.addEventListener("pointerleave", () => { macro.style.transform = ""; });
 
     // Interactive Hardware Pins
     const pinInfo = [
@@ -1230,239 +1137,12 @@ function initHeroMacroChip() {
 }
 
 /* ==========================================================================
-   [6C] REAL-TIME GPU GLSL SILICON WAFER SHADER & GSAP CHOREOGRAPHY
-========================================================================== */
-function initGlslWaferShader() {
-    const canvas = document.getElementById("glsl-wafer-canvas");
-    if (!canvas) return;
-    const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-    if (!gl) return;
-
-    const vsSrc = `attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }`;
-    const fsSrc = `
-        precision mediump float;
-        uniform vec2 u_res;
-        uniform vec2 u_mouse;
-        uniform float u_time;
-        void main() {
-            vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
-            vec2 m = (u_mouse - 0.5) * vec2(1.4, 0.8);
-            float d = length(uv - m);
-            float wave = sin(d * 28.0 - u_time * 3.2) * 0.5 + 0.5;
-            float gridX = smoothstep(0.92, 0.99, abs(sin(uv.x * 42.0)));
-            float gridY = smoothstep(0.92, 0.99, abs(sin(uv.y * 42.0)));
-            float grid = max(gridX, gridY);
-            float bus = smoothstep(0.96, 1.0, abs(sin((uv.x + uv.y) * 18.0 + u_time * 0.8)));
-            vec3 base = vec3(0.03, 0.06, 0.13);
-            vec3 cyan = vec3(0.13, 0.83, 0.93) * (grid * 0.45 + wave * 0.25);
-            vec3 violet = vec3(0.66, 0.33, 0.97) * (bus * 0.45 + (1.0 - smoothstep(0.0, 0.8, d)) * 0.35);
-            vec3 col = base + cyan + violet;
-            gl_FragColor = vec4(col, 1.0);
-        }
-    `;
-    function compile(type, src) {
-        const s = gl.createShader(type);
-        gl.shaderSource(s, src);
-        gl.compileShader(s);
-        return s;
-    }
-    const prog = gl.createProgram();
-    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
-    gl.linkProgram(prog);
-    gl.useProgram(prog);
-
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, "p");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-
-    const uRes = gl.getUniformLocation(prog, "u_res");
-    const uMouse = gl.getUniformLocation(prog, "u_mouse");
-    const uTime = gl.getUniformLocation(prog, "u_time");
-
-    function resize() {
-        canvas.width = canvas.clientWidth || 800;
-        canvas.height = canvas.clientHeight || 210;
-        gl.viewport(0, 0, canvas.width, canvas.height);
-    }
-    window.addEventListener("resize", resize);
-    resize();
-
-    let t = 0;
-    function frame() {
-        if (!document.hidden) {
-            t += 0.016;
-            gl.uniform2f(uRes, canvas.width, canvas.height);
-            gl.uniform2f(uMouse, STAGE_STATE.mouseX, 1.0 - STAGE_STATE.mouseY);
-            gl.uniform1f(uTime, t);
-            gl.drawArrays(gl.TRIANGLES, 0, 6);
-        }
-        requestAnimationFrame(frame);
-    }
-    frame();
-}
-
-function initGsapMotion() {
-    if (!window.gsap || !window.ScrollTrigger) return;
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.utils.toArray(".od-card, .proj-card, .skill-tile").forEach((el, i) => {
-        gsap.from(el, {
-            y: 26,
-            opacity: 0,
-            duration: 0.65,
-            delay: (i % 3) * 0.06,
-            ease: "power2.out",
-            scrollTrigger: { trigger: el, start: "top 88%", once: true }
-        });
-    });
-}
-
-function initInteractive3DChip() {
-    const host = document.getElementById("chip-3d-stage");
-    const slider = document.getElementById("chip3d-explode");
-    if (!host || !window.THREE) return;
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, Math.max(1, host.clientWidth) / 300, 0.1, 100);
-    camera.position.set(4.8, 3.8, 5.4);
-    camera.lookAt(0, 0.15, 0);
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(Math.max(300, host.clientWidth), 300);
-    host.appendChild(renderer.domElement);
-
-    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-    const l1 = new THREE.DirectionalLight(0x22d3ee, 1.3); l1.position.set(5, 8, 5); scene.add(l1);
-    const l2 = new THREE.DirectionalLight(0xf59e0b, 0.95); l2.position.set(-5, 4, -5); scene.add(l2);
-
-    const loader = new THREE.TextureLoader();
-    const texChip = loader.load("images/chip-hero.jpg");
-    const texDie = loader.load("images/chip-die.jpg");
-    const texPcb = loader.load("images/PCBDESIGNPROJECT.webp");
-    const texLid = loader.load("images/layer-lid.jpg");
-
-    const chip = new THREE.Group();
-    scene.add(chip);
-
-    const pcb = new THREE.Mesh(
-        new THREE.BoxGeometry(4.6, 0.18, 4.6),
-        new THREE.MeshStandardMaterial({ map: texPcb, roughness: 0.35, metalness: 0.45 })
-    );
-    const ballsGroup = new THREE.Group();
-    const ballGeo = new THREE.SphereGeometry(0.08, 10, 10);
-    const ballMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.25, metalness: 0.9 });
-    for (let i = -3; i <= 3; i++) {
-        for (let j = -3; j <= 3; j++) {
-            if (Math.abs(i) < 2 && Math.abs(j) < 2) continue;
-            const b = new THREE.Mesh(ballGeo, ballMat);
-            b.position.set(i * 0.48, 0, j * 0.48);
-            ballsGroup.add(b);
-        }
-    }
-    const die = new THREE.Mesh(
-        new THREE.BoxGeometry(2.7, 0.16, 2.7),
-        new THREE.MeshStandardMaterial({ map: texDie, emissive: 0x062c3a, roughness: 0.2, metalness: 0.7 })
-    );
-    const interposer = new THREE.Mesh(
-        new THREE.BoxGeometry(3.4, 0.1, 3.4),
-        new THREE.MeshStandardMaterial({ map: texChip, transparent: true, opacity: 0.9, roughness: 0.3, metalness: 0.6 })
-    );
-    const lid = new THREE.Mesh(
-        new THREE.BoxGeometry(3.7, 0.16, 3.7),
-        new THREE.MeshStandardMaterial({ map: texLid, transparent: true, opacity: 0.88, roughness: 0.25, metalness: 0.85 })
-    );
-
-    [pcb, die, interposer, lid].forEach(m => {
-        m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: 0x38bdf8 })));
-        chip.add(m);
-    });
-    chip.add(ballsGroup);
-
-    function layout(gap) {
-        pcb.position.y = -0.8 * gap;
-        ballsGroup.position.y = -0.35 * gap;
-        die.position.y = 0.15 * gap;
-        interposer.position.y = 0.6 * gap;
-        lid.position.y = 1.15 * gap;
-    }
-    layout(slider ? +slider.value : 0.35);
-    if (slider) slider.oninput = e => layout(+e.target.value);
-
-    let drag = false, px = 0, py = 0;
-    host.onpointerdown = e => { drag = true; px = e.clientX; py = e.clientY; };
-    window.addEventListener("pointerup", () => { drag = false; });
-    host.onpointermove = e => {
-        if (!drag) return;
-        chip.rotation.y += (e.clientX - px) * 0.01;
-        chip.rotation.x = Math.max(-0.7, Math.min(0.7, chip.rotation.x + (e.clientY - py) * 0.01));
-        px = e.clientX; py = e.clientY;
-    };
-    (function loop() {
-        if (!document.body.contains(renderer.domElement)) return;
-        if (!drag) chip.rotation.y += 0.005;
-        renderer.render(scene, camera);
-        requestAnimationFrame(loop);
-    })();
-}
-
-function initSiliconAI() {
-    const fab = document.getElementById("ai-fab");
-    const drawer = document.getElementById("ai-drawer");
-    const close = document.getElementById("ai-close");
-    const log = document.getElementById("ai-log");
-    const form = document.getElementById("ai-form");
-    const input = document.getElementById("ai-input");
-    if (!fab || !drawer) return;
-
-    fab.onclick = () => { drawer.hidden = !drawer.hidden; if (!drawer.hidden && input) input.focus(); };
-    if (close) close.onclick = () => { drawer.hidden = true; };
-
-    function answer(raw) {
-        const q = raw.toLowerCase();
-        let reply = "Krishna Verma is a B.Tech ECE '27 student at PSIT Kanpur targeting Physical Design (APR) & RTL-to-GDSII roles.";
-        if (q.includes("cpu") || q.includes("verilog")) {
-            reply = "His flagship project is an 8-Bit Custom CPU designed from scratch in Verilog HDL (K-map ALU, PC, RegFile, Control FSM).";
-            openProjectCase("cpu");
-        } else if (q.includes("vlsi") || q.includes("pd") || q.includes("apr")) {
-            reply = "He is training in PW's ChipCraft VLSI Placement Program and built an APR Flow Console, STA Timing Analyzer & 3D GDSII Stack in EDA Studio.";
-        } else if (q.includes("drone") || q.includes("nidar")) {
-            reply = "Krishna is a NIDAR PR1 National Finalist (MeitY & DFI) for his FPV Autonomous Surveillance Drone and Hybrid VTOL Quadplane.";
-            openProjectCase("drone");
-        } else if (q.includes("pcb")) {
-            reply = "He designed a custom 4-layer ESP32-C3 Sig-GND-PWR-Sig PCB in KiCad with RF keep-outs and DRC-clean Gerbers.";
-            openProjectCase("pcb");
-        } else if (q.includes("resume") || q.includes("cv")) {
-            reply = "Opening Krishna's verified PDF Resume!";
-            openResumePreview();
-        } else if (q.includes("tackle")) {
-            reply = "At Tackle Studios (College Startup, Jul 2025–Feb 2026), he worked as Jr Project Associate in IoT & Embedded Systems.";
-        }
-        log.innerHTML += `<div class="ai-msg user">${raw}</div><div class="ai-msg bot">${reply}</div>`;
-        log.scrollTop = log.scrollHeight;
-    }
-
-    drawer.querySelectorAll("[data-q]").forEach(b => { b.onclick = () => answer(b.textContent); });
-    if (form) form.onsubmit = e => {
-        e.preventDefault();
-        const v = input.value.trim();
-        if (!v) return;
-        input.value = "";
-        answer(v);
-    };
-}
-
-/* ==========================================================================
    [7] BOOTSTRAP & EVENT WIRING
 ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
     initSoftCursor();
     initHeroMacroChip();
     initRoutingBackdrop();
-    initGlslWaferShader();
-    initGsapMotion();
-    initInteractive3DChip();
-    initSiliconAI();
 
     if (window.Lenis) {
         try {
@@ -1477,57 +1157,14 @@ document.addEventListener("DOMContentLoaded", () => {
         STAGE_STATE.mouseY = e.clientY / Math.max(1, window.innerHeight);
     }, { passive: true });
 
-    // Silent Automatic Season + Live Climate + Quotes Initialization
-    applySeasonTheme();
-
-    // Live Visitor Location + Temperature + Climate Detection
-    (async function initLiveClimate() {
-        const pill = document.getElementById("climate-pill");
-        if (!pill) return;
-        const tzCity = (Intl.DateTimeFormat().resolvedOptions().timeZone || "Local").split("/").pop().replace(/_/g, " ");
-        const seasonCap = STAGE_STATE.activeSeason.charAt(0).toUpperCase() + STAGE_STATE.activeSeason.slice(1);
-        try {
-            const ctrl = new AbortController();
-            const tid = setTimeout(() => ctrl.abort(), 4000);
-            const geo = await fetch("https://ipapi.co/json/", { signal: ctrl.signal }).then(r => r.json());
-            clearTimeout(tid);
-            if (!geo || !geo.latitude) throw new Error();
-            const wx = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${geo.latitude}&longitude=${geo.longitude}&current_weather=true`).then(r => r.json());
-            const cw = wx && wx.current_weather;
-            if (!cw) throw new Error();
-            const code = cw.weathercode;
-            const cond = code >= 71 && code <= 77 ? "Snow" : (code >= 51 && code <= 82) ? "Rain" : code >= 95 ? "Storm" : code >= 1 && code <= 3 ? "Cloudy" : "Clear";
-            if (STAGE_STATE.seasonMode === "auto") {
-                if (cond === "Rain" || cond === "Storm") applySeasonTheme("monsoon");
-                else if (cond === "Snow") applySeasonTheme("winter");
-                else if (cw.temperature >= 30) applySeasonTheme("summer");
-            }
-            const activeName = STAGE_STATE.activeSeason.charAt(0).toUpperCase() + STAGE_STATE.activeSeason.slice(1);
-            pill.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${geo.city || tzCity} · ${Math.round(cw.temperature)}°C · ${cond} · ${activeName}`;
-        } catch (_) {
-            pill.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${tzCity} · ${seasonCap} Mode`;
-        }
-    })();
-
-    // Silicon & Engineering Quotes
-    const QUOTES = [
-        ["“Listen to the technology — it will tell you where it wants to go.”", "— Carver Mead, VLSI Pioneer"],
-        ["“Don't be encumbered by history. Go off and do something wonderful.”", "— Robert Noyce, Co-founder of Intel"],
-        ["“Complexity is the enemy of timing closure; clean hierarchy is how silicon scales.”", "— Physical Design Principle"],
-        ["“The most dangerous phrase in engineering is: we've always done it this way.”", "— Rear Admiral Grace Hopper"],
-        ["“People who are really serious about software should make their own hardware.”", "— Alan Kay"]
-    ];
-    let qIdx = 0;
-    const qText = document.getElementById("quote-text");
-    const qAuth = document.getElementById("quote-author");
-    const qNext = document.getElementById("quote-next-btn");
-    function showQuote(i) {
-        if (!qText || !qAuth) return;
-        qText.textContent = QUOTES[i][0];
-        qAuth.textContent = QUOTES[i][1];
+    // Snowfall Toggle
+    const snowBtn = document.getElementById("snow-fx-btn");
+    if (snowBtn) {
+        snowBtn.addEventListener("click", () => {
+            STAGE_STATE.snowOn = !STAGE_STATE.snowOn;
+            snowBtn.setAttribute("aria-pressed", String(STAGE_STATE.snowOn));
+        });
     }
-    if (qNext) qNext.addEventListener("click", () => { qIdx = (qIdx + 1) % QUOTES.length; showQuote(qIdx); });
-    setInterval(() => { qIdx = (qIdx + 1) % QUOTES.length; showQuote(qIdx); }, 12000);
 
     // Day / Night Theme Toggle
     const themeBtn = document.getElementById("theme-toggle");
