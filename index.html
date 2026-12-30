@@ -15,8 +15,6 @@
     <link rel="stylesheet" href="style.css">
 
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script defer src="script.js"></script>
@@ -61,6 +59,10 @@
             </nav>
 
             <div class="nav-actions">
+                <button type="button" id="snow-fx-btn" class="nav-chip" title="Toggle Winter Snowfall" aria-pressed="true">
+                    <i class="fa-regular fa-snowflake"></i>
+                    <span>Snow</span>
+                </button>
                 <button type="button" id="theme-toggle" class="nav-chip" title="Switch Day / Night Mode" aria-pressed="false">
                     <i class="fa-solid fa-sun"></i>
                     <span>Day</span>
@@ -69,10 +71,6 @@
                     <i class="fa-solid fa-terminal"></i>
                     <kbd>⌘K</kbd>
                 </button>
-                <a href="react-silicon/index.html" class="nav-chip" title="Open React + TypeScript + Tailwind Edition">
-                    <i class="fa-brands fa-react"></i>
-                    <span>React Lab</span>
-                </a>
                 <button type="button" id="recruiter-toggle" class="nav-cta">
                     <i class="fa-solid fa-file-lines"></i>
                     <span>Recruiter CV</span>
@@ -114,9 +112,9 @@
                         <svg class="signals" viewBox="0 0 1200 1200" aria-hidden="true">
                             <path d="M120 620 L310 620 L390 560 M220 820 L370 720 L460 720 M880 390 L760 470 L690 470 M980 760 L820 690 L740 690"/>
                         </svg>
-                        <button type="button" class="pin" data-pin="0" style="left:52%;top:42%;" aria-label="Inspect Silicon Die"><i>+</i><span>Silicon Die</span></button>
-                        <button type="button" class="pin" data-pin="1" style="left:28%;top:64%;" aria-label="Inspect PCB Routing"><i>+</i><span>PCB &amp; Routing</span></button>
-                        <button type="button" class="pin" data-pin="2" style="left:72%;top:64%;" aria-label="Inspect Avionics"><i>+</i><span>Systems</span></button>
+                        <button type="button" class="pin" data-pin="0" style="left:52%;top:42%;" aria-label="Inspect Silicon Die"><i></i><span>Silicon Die</span></button>
+                        <button type="button" class="pin" data-pin="1" style="left:28%;top:64%;" aria-label="Inspect PCB Routing"><i></i><span>PCB &amp; Routing</span></button>
+                        <button type="button" class="pin" data-pin="2" style="left:72%;top:64%;" aria-label="Inspect Avionics"><i></i><span>Systems</span></button>
                     </div>
                     <div id="annotation" class="annotation glass-panel" hidden></div>
                 </div>
@@ -159,17 +157,7 @@
 
                         <div class="hero-meta-strip">
                             <span class="mono-dim">TARGET: PHYSICAL DESIGN · APR · PROCESS INTEGRATION</span>
-                            <span class="mono-ice" id="clk-time">00:00:00</span>
-                            <span class="climate-pill" id="climate-pill"><i class="fa-solid fa-location-crosshairs"></i> Detecting local climate...</span>
-                        </div>
-
-                        <div class="quote-strip glass-panel" id="quote-strip">
-                            <div class="quote-body">
-                                <i class="fa-solid fa-quote-left"></i>
-                                <p id="quote-text">“Listen to the technology — it will tell you where it wants to go.”</p>
-                                <span id="quote-author" class="mono-dim">— Carver Mead, VLSI Pioneer</span>
-                            </div>
-                            <button type="button" id="quote-next-btn" class="nav-chip" title="Next Engineering Quote"><i class="fa-solid fa-rotate"></i></button>
+                            <span class="mono-ice" id="clk-time">00:00:00 IST</span>
                         </div>
                     </div>
                 </div>
@@ -202,24 +190,6 @@
                 <div class="wrap odyssey-header">
                     <span class="kicker">01 / TOP-DOWN 3D SILICON TRANSFORMATION</span>
                     <h2>Watch the chip pitch to a <span>top-down die view</span> as you scroll.</h2>
-                </div>
-
-                <div class="wrap glsl-wafer-card glass-panel" style="margin-bottom:26px;">
-                    <div class="glsl-hud">
-                        <span class="mono-ice"><i class="fa-solid fa-microchip"></i> GPU GLSL SHADER // SILICON WAFER INTERFERENCE</span>
-                        <span class="mono-dim">MOVE CURSOR TO STEER CLOCK WAVEFRONT</span>
-                    </div>
-                    <canvas id="glsl-wafer-canvas"></canvas>
-                </div>
-
-                <div class="wrap chip3d-card glass-panel" style="margin-bottom:28px;">
-                    <div class="glsl-hud">
-                        <span class="mono-ice"><i class="fa-solid fa-cubes"></i> INTERACTIVE 3D PROCESSOR // DRAG TO ROTATE 360°</span>
-                        <div style="display:flex;align-items:center;gap:10px;pointer-events:auto;">
-                            <label class="mono-dim" style="display:flex;align-items:center;gap:6px;">Explode <input type="range" id="chip3d-explode" min="0" max="1" step="0.02" value="0.35" style="width:90px;accent-color:var(--accent);"></label>
-                        </div>
-                    </div>
-                    <div id="chip-3d-stage" style="width:100%;height:300px;cursor:grab;"></div>
                 </div>
 
                 <div class="wrap odyssey-steps">
@@ -269,13 +239,13 @@
 
                 <div class="exp-spotlight glass-panel">
                     <div class="exp-meta">
-                        <span class="exp-badge">COLLEGE STARTUP</span>
+                        <span class="exp-badge">INDUSTRY EXPERIENCE</span>
                         <span class="mono-dim">JUL 2025 – FEB 2026</span>
                     </div>
                     <div class="exp-grid">
                         <div>
                             <h3>Jr Project Associate — IoT &amp; Embedded Systems</h3>
-                            <p class="exp-org">Tackle Studios (College Startup) · Hardware &amp; IoT Research</p>
+                            <p class="exp-org">Tackle Studios · Product-Oriented Hardware Research</p>
                         </div>
                         <ul class="exp-list">
                             <li>Collaborated with a multidisciplinary engineering team on embedded systems, electronics, and hardware prototyping for product research.</li>
@@ -787,30 +757,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Floating Silicon AI Assistant -->
-    <button type="button" id="ai-fab" class="ai-fab" title="Ask Krishna's Silicon AI">
-        <i class="fa-solid fa-robot"></i><span>Ask Krishna AI</span>
-    </button>
-    <aside id="ai-drawer" class="ai-drawer glass-panel" hidden>
-        <div class="ai-head">
-            <span class="mono-ice"><i class="fa-solid fa-sparkles"></i> SILICON AI // PORTFOLIO GUIDE</span>
-            <button type="button" id="ai-close" aria-label="Close">&times;</button>
-        </div>
-        <div id="ai-log" class="ai-log">
-            <div class="ai-msg bot">Hi! I'm Krishna's Silicon Assistant. Ask me about his <strong>8-Bit CPU</strong>, <strong>Physical Design (APR)</strong>, <strong>4-Layer PCB</strong>, <strong>NIDAR Drone</strong>, or <strong>Resume</strong>.</div>
-        </div>
-        <div class="ai-pills">
-            <button type="button" data-q="cpu">8-Bit CPU?</button>
-            <button type="button" data-q="vlsi">Why PD / APR?</button>
-            <button type="button" data-q="drone">NIDAR Drone?</button>
-            <button type="button" data-q="resume">Open Resume</button>
-        </div>
-        <form id="ai-form" class="ai-form">
-            <input type="text" id="ai-input" placeholder="Ask anything..." autocomplete="off">
-            <button type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
-        </form>
-    </aside>
 
     <div id="cert-modal" class="modal-backdrop">
         <div class="modal-box modal-large glass-panel">
