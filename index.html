@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Verma — Physical Design, APR &amp; Electronics Portfolio</title>
+    <meta name="theme-color" content="#0b1120">
+    <meta name="description" content="Krishna Verma — B.Tech ECE (PSIT Kanpur). Physical Design / APR Engineer aspirant building 8-bit Verilog CPUs, 4-layer PCBs, IoT hardware at Tackle Studios, and interactive electronics simulations.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+
+    <!-- Soft Non-Intrusive Ambient Cursor Glow + Soft Dot -->
+    <div id="cursor-aura" class="cursor-aura" aria-hidden="true"></div>
+    <div id="cursor-dot-soft" class="cursor-dot-soft" aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         FULL-VIEWPORT SCROLL-MORPHING CHIP ROUTING BACKDROP + NEON GRID + SNOW
+    ====================================================================== -->
+    <div id="bg-routing-stage" class="bg-routing-stage" aria-hidden="true">
+        <img src="images/chip-routing.jpg" alt="" class="bg-photo active" id="bg-p0">
+        <img src="images/chip-die.jpg" alt="" class="bg-photo" id="bg-p1">
+        <img src="images/chip-topdown.jpg" alt="" class="bg-photo" id="bg-p2">
+        <div class="bg-neon-grid"></div>
+        <canvas id="routing-pulse-canvas"></canvas>
+        <div class="bg-scrim"></div>
+    </div>
+
+    <!-- ======================================================================
+         FLOATING ARCHITECTURAL HEADER
+    ====================================================================== -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="#home" class="brand">
+                <span class="brand-dot"></span>
+                <span class="brand-text">KRISHNA VERMA</span>
+                <span class="brand-role">APR · RTL → GDSII</span>
+            </a>
+
+            <nav id="main-nav" class="nav-links">
+                <a href="#odyssey">RTL → GDS</a>
+                <a href="#experience">Experience</a>
+                <a href="#work">Projects</a>
+                <a href="#sim-lab">Sim &amp; Games</a>
+                <a href="#code-lab">Code &amp; Viz</a>
+                <a href="#skills">Skills</a>
+                <a href="#credentials">Credentials</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" id="theme-toggle" class="nav-chip" title="Switch Day / Night Mode" aria-pressed="false">
+                    <i class="fa-solid fa-sun"></i>
+                    <span>Day</span>
+                </button>
+                <button type="button" id="cmd-open-btn" class="nav-chip" title="Command Palette (Ctrl+K)">
+                    <i class="fa-solid fa-terminal"></i>
+                    <kbd>⌘K</kbd>
+                </button>
+                <a href="react-silicon/index.html" class="nav-chip" title="Open React + TypeScript + Tailwind Edition">
+                    <i class="fa-brands fa-react"></i>
+                    <span>React Lab</span>
+                </a>
+                <button type="button" id="recruiter-toggle" class="nav-cta">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Recruiter CV</span>
+                </button>
+                <button type="button" id="menu-toggle" class="menu-btn" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Silicon-Trace Scroll HUD -->
+    <div id="scroll-hud" class="scroll-hud" aria-hidden="true">
+        <div class="scroll-hud-track"><div id="scroll-hud-fill"></div></div>
+        <span id="scroll-hud-label">INIT</span>
+    </div>
+
+    <!-- ======================================================================
+         IMMERSIVE PORTFOLIO VIEW
+    ====================================================================== -->
+    <div id="immersive-view">
+        <main>
+
+            <!-- ==============================================================
+                 ACT 00 // EDITORIAL HERO WITH LAYERED MACRO EXPLODING CHIP
+            ============================================================== -->
+            <section id="home" class="hero">
+                <div class="scene" id="hero-scene">
+                    <div class="macro" id="hero-macro">
+                        <img src="images/chip-hero.jpg" alt="Glowing Silicon Processor with Radiating PCB Traces" class="chip-base">
+                        <img src="images/chip-exploded.jpg" alt="5-Layer Exploded IC Processor Stack" class="chip-exploded">
+                        <div class="stack-labels" aria-hidden="true">
+                            <span class="sl s4">05 · PACKAGE CASE</span>
+                            <span class="sl s3">04 · BOND WIRES</span>
+                            <span class="sl s2">03 · SILICON DIE</span>
+                            <span class="sl s1">02 · LEAD CONTACTS</span>
+                            <span class="sl s0">01 · PCB BOARD</span>
+                        </div>
+                        <svg class="signals" viewBox="0 0 1200 1200" aria-hidden="true">
+                            <path d="M120 620 L310 620 L390 560 M220 820 L370 720 L460 720 M880 390 L760 470 L690 470 M980 760 L820 690 L740 690"/>
+                        </svg>
+                        <button type="button" class="pin" data-pin="0" style="left:52%;top:42%;" aria-label="Inspect Silicon Die"><i>+</i><span>Silicon Die</span></button>
+                        <button type="button" class="pin" data-pin="1" style="left:28%;top:64%;" aria-label="Inspect PCB Routing"><i>+</i><span>PCB &amp; Routing</span></button>
+                        <button type="button" class="pin" data-pin="2" style="left:72%;top:64%;" aria-label="Inspect Avionics"><i>+</i><span>Systems</span></button>
+                    </div>
+                    <div id="annotation" class="annotation glass-panel" hidden></div>
+                </div>
+
+                <div class="wrap hero-inner">
+                    <div class="hero-left">
+                        <div class="hero-eyebrow">
+                            <span class="live-pulse"></span>
+                            <span>ECE '27 · TACKLE STUDIOS · NIDAR FINALIST</span>
+                        </div>
+
+                        <h1 class="hero-headline">
+                            <span class="line">SILICON</span>
+                            <span class="line outline-text">FROM RTL</span>
+                            <span class="line grad-ice">TO GDSII.</span>
+                        </h1>
+
+                        <p class="hero-desc">
+                            I'm <strong>Krishna Verma</strong> — B.Tech ECE undergraduate at PSIT Kanpur focused on <strong>Physical Design (APR)</strong>, <strong>RTL-to-GDSII flows</strong>, and custom <strong>8-bit Verilog CPU architecture</strong>, backed by IoT hardware at Tackle Studios and 4-layer PCBs.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="#odyssey" class="btn-solid">
+                                <span>Explore RTL → GDSII</span>
+                                <i class="fa-solid fa-arrow-down"></i>
+                            </a>
+                            <a href="#sim-lab" class="btn-ghost">
+                                <i class="fa-solid fa-flask"></i>
+                                <span>Sim Lab &amp; Games</span>
+                            </a>
+                            <button type="button" class="btn-ghost" onclick="openResumePreview(event)">
+                                <i class="fa-regular fa-file-pdf"></i>
+                                <span>Resume</span>
+                            </button>
+                            <button type="button" id="hero-explode-btn" class="btn-ghost" aria-pressed="false">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <span>Exploded View</span>
+                            </button>
+                        </div>
+
+                        <div class="hero-meta-strip">
+                            <span class="mono-dim">TARGET: PHYSICAL DESIGN · APR · PROCESS INTEGRATION</span>
+                            <span class="mono-ice" id="clk-time">00:00:00</span>
+                            <span class="climate-pill" id="climate-pill"><i class="fa-solid fa-location-crosshairs"></i> Detecting local climate...</span>
+                        </div>
+
+                        <div class="quote-strip glass-panel" id="quote-strip">
+                            <div class="quote-body">
+                                <i class="fa-solid fa-quote-left"></i>
+                                <p id="quote-text">“Listen to the technology — it will tell you where it wants to go.”</p>
+                                <span id="quote-author" class="mono-dim">— Carver Mead, VLSI Pioneer</span>
+                            </div>
+                            <button type="button" id="quote-next-btn" class="nav-chip" title="Next Engineering Quote"><i class="fa-solid fa-rotate"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kinetic Engineering Marquee -->
+            <div class="marquee-band" aria-hidden="true">
+                <div class="marquee-track">
+                    <span>PHYSICAL DESIGN (APR)</span><i>◆</i>
+                    <span>RTL-TO-GDSII FLOW</span><i>◆</i>
+                    <span>VERILOG HDL &amp; CUSTOM ISA</span><i>◆</i>
+                    <span>FLOORPLANNING &amp; POWER MESH</span><i>◆</i>
+                    <span>CLOCK TREE SYNTHESIS</span><i>◆</i>
+                    <span>STATIC TIMING ANALYSIS</span><i>◆</i>
+                    <span>4-LAYER KICAD PCB</span><i>◆</i>
+                    <span>CIRCUIT SIMULATION &amp; GAMES</span><i>◆</i>
+                    <span>PHYSICAL DESIGN (APR)</span><i>◆</i>
+                    <span>RTL-TO-GDSII FLOW</span><i>◆</i>
+                    <span>VERILOG HDL &amp; CUSTOM ISA</span><i>◆</i>
+                    <span>FLOORPLANNING &amp; POWER MESH</span><i>◆</i>
+                    <span>CLOCK TREE SYNTHESIS</span><i>◆</i>
+                    <span>STATIC TIMING ANALYSIS</span><i>◆</i>
+                </div>
+            </div>
+
+            <!-- ==============================================================
+                 ACT 01 // TOP-DOWN 3D CHIP SCROLL ODYSSEY
+            ============================================================== -->
+            <section id="odyssey" class="odyssey-section">
+                <div class="wrap odyssey-header">
+                    <span class="kicker">01 / TOP-DOWN 3D SILICON TRANSFORMATION</span>
+                    <h2>Watch the chip pitch to a <span>top-down die view</span> as you scroll.</h2>
+                </div>
+
+                <div class="wrap glsl-wafer-card glass-panel" style="margin-bottom:26px;">
+                    <div class="glsl-hud">
+                        <span class="mono-ice"><i class="fa-solid fa-microchip"></i> GPU GLSL SHADER // SILICON WAFER INTERFERENCE</span>
+                        <span class="mono-dim">MOVE CURSOR TO STEER CLOCK WAVEFRONT</span>
+                    </div>
+                    <canvas id="glsl-wafer-canvas"></canvas>
+                </div>
+
+                <div class="wrap chip3d-card glass-panel" style="margin-bottom:28px;">
+                    <div class="glsl-hud">
+                        <span class="mono-ice"><i class="fa-solid fa-cubes"></i> INTERACTIVE 3D PROCESSOR // DRAG TO ROTATE 360°</span>
+                        <div style="display:flex;align-items:center;gap:10px;pointer-events:auto;">
+                            <label class="mono-dim" style="display:flex;align-items:center;gap:6px;">Explode <input type="range" id="chip3d-explode" min="0" max="1" step="0.02" value="0.35" style="width:90px;accent-color:var(--accent);"></label>
+                        </div>
+                    </div>
+                    <div id="chip-3d-stage" style="width:100%;height:300px;cursor:grab;"></div>
+                </div>
+
+                <div class="wrap odyssey-steps">
+                    <article class="od-card glass-panel" data-od-step="0">
+                        <div class="od-num">01 / SYNTHESIS &amp; ARCH</div>
+                        <h3>Logic Architecture &amp; Gate Synthesis</h3>
+                        <p>Starting from Boolean algebra, K-map simplification, and modular Verilog RTL—such as my custom 8-bit CPU ISA, ALU, and FSM control unit—logic synthesis maps behavior into timing-constrained standard cells.</p>
+                        <div class="od-chips"><span>Verilog HDL</span><span>Boolean Minimization</span><span>SDC Constraints</span><span>Liberty (.lib)</span></div>
+                    </article>
+
+                    <article class="od-card glass-panel align-right" data-od-step="1">
+                        <div class="od-num">02 / FLOORPLAN &amp; PDN</div>
+                        <h3>Floorplanning &amp; VDD/VSS Power Mesh</h3>
+                        <p>Defining die aspect ratio, core utilization targets, IO pad ordering, and macro halos alongside concentric power rings and M5–M6 straps to prevent routing bottlenecks and control IR drop.</p>
+                        <div class="od-chips"><span>Die Boundary</span><span>Macro Halos</span><span>Power Rings</span><span>IR Drop Integrity</span></div>
+                    </article>
+
+                    <article class="od-card glass-panel" data-od-step="2">
+                        <div class="od-num">03 / PLACEMENT &amp; CTS</div>
+                        <h3>Cell Placement &amp; Clock Tree Synthesis</h3>
+                        <p>Legalizing standard cells across site rows to optimize wirelength and congestion, then synthesizing balanced H-Tree clock distribution for minimal skew and controlled insertion latency.</p>
+                        <div class="od-chips"><span>Congestion Control</span><span>Timing-Driven</span><span>H-Tree CTS</span><span>Zero-Skew Target</span></div>
+                    </article>
+
+                    <article class="od-card glass-panel align-right" data-od-step="3">
+                        <div class="od-num">04 / ROUTING, STA &amp; FAB</div>
+                        <h3>M1–M6 Routing, STA &amp; Silicon Signoff</h3>
+                        <p>Detailed Manhattan metal routing with via optimization, crosstalk fixing, Setup/Hold STA closure (WNS/TNS), and DRC/LVS verification aligned with semiconductor process &amp; equipment integration.</p>
+                        <div class="od-chips"><span>M1–M6 Routing</span><span>Setup / Hold STA</span><span>DRC &amp; LVS</span><span>Process Integration</span></div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 ACT 02 // INDUSTRY EXPERIENCE & EDUCATION
+            ============================================================== -->
+            <section id="experience" class="section wrap">
+                <div class="section-top">
+                    <div>
+                        <span class="kicker">02 / EXPERIENCE &amp; ACADEMIC FOUNDATION</span>
+                        <h2>Built in the lab &amp; in industry<span>.</span></h2>
+                    </div>
+                    <button type="button" class="btn-ghost" onclick="openResumePreview(event)">
+                        <i class="fa-solid fa-eye"></i> Inspect Full Resume PDF
+                    </button>
+                </div>
+
+                <div class="exp-spotlight glass-panel">
+                    <div class="exp-meta">
+                        <span class="exp-badge">COLLEGE STARTUP</span>
+                        <span class="mono-dim">JUL 2025 – FEB 2026</span>
+                    </div>
+                    <div class="exp-grid">
+                        <div>
+                            <h3>Jr Project Associate — IoT &amp; Embedded Systems</h3>
+                            <p class="exp-org">Tackle Studios (College Startup) · Hardware &amp; IoT Research</p>
+                        </div>
+                        <ul class="exp-list">
+                            <li>Collaborated with a multidisciplinary engineering team on embedded systems, electronics, and hardware prototyping for product research.</li>
+                            <li>Performed deep datasheet analysis and comparative silicon/component evaluation to guide hardware architecture decisions.</li>
+                            <li>Authored structured engineering documentation, schematics, and test logs across active development cycles.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="exp-spotlight glass-panel">
+                    <div class="exp-meta">
+                        <span class="exp-badge ongoing">ACTIVE VLSI TRAINING</span>
+                        <span class="mono-dim">2026 · ONGOING</span>
+                    </div>
+                    <div class="exp-grid">
+                        <div>
+                            <h3>ChipCraft — VLSI Placement Program</h3>
+                            <p class="exp-org">Physics Wallah (PW) · Core Semiconductor &amp; Physical Design Track</p>
+                        </div>
+                        <ul class="exp-list">
+                            <li>Intensive industry-aligned training focused on Digital Design, Verilog HDL, RTL-to-GDSII flows, and Static Timing Analysis (STA).</li>
+                            <li>Hands-on preparation for Physical Design (APR), floorplanning, CTS, routing, and semiconductor core placement interviews.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="edu-grid">
+                    <article class="edu-card glass-panel">
+                        <div class="edu-photo">
+                            <img src="images/PSITWEBP.webp" alt="PSIT Kanpur Campus">
+                            <span class="edu-year">2023 – 2027</span>
+                        </div>
+                        <div class="edu-body">
+                            <small>B.TECH · CGPA 7.5 / 10</small>
+                            <h3>Electronics &amp; Communication Engineering</h3>
+                            <p>Pranveer Singh Institute of Technology (PSIT), Kanpur</p>
+                            <div class="course-tags">
+                                <span>Digital Electronics</span>
+                                <span>Analog Electronics</span>
+                                <span>Microcontrollers</span>
+                                <span>Signals &amp; Systems</span>
+                                <span>Communication Systems</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="edu-card glass-panel">
+                        <div class="edu-photo">
+                            <img src="images/GURUNANAKPUBLICSCHOOLWEBP.webp" alt="Guru Nanak Public School Kanpur">
+                            <span class="edu-year">2020 – 2023</span>
+                        </div>
+                        <div class="edu-body">
+                            <small>SENIOR SECONDARY (XII) &amp; HIGH SCHOOL (X)</small>
+                            <h3>Science &amp; Mathematics (PCM)</h3>
+                            <p>Guru Nanak Public School, Kanpur — Class XII (72.5%) · Class X (70.5%)</p>
+                            <div class="course-tags">
+                                <span>Physics</span>
+                                <span>Mathematics</span>
+                                <span>Computer Fundamentals</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="honors-strip">
+                    <div class="honor-item glass-panel">
+                        <i class="fa-solid fa-trophy"></i>
+                        <div>
+                            <strong>NIDAR PR1 National Finalist</strong>
+                            <span>Autonomous UAV Mission · MeitY &amp; Drone Federation of India</span>
+                        </div>
+                    </div>
+                    <div class="honor-item glass-panel">
+                        <i class="fa-solid fa-microchip"></i>
+                        <div>
+                            <strong>Smart India Hackathon (SIH) 2025</strong>
+                            <span>Internal Round Hardware Participant · PSIT Kanpur</span>
+                        </div>
+                    </div>
+                    <div class="honor-item glass-panel">
+                        <i class="fa-solid fa-award"></i>
+                        <div>
+                            <strong>NIELIT (MeitY) &amp; Maven Silicon</strong>
+                            <span>Certified in VLSI, Semiconductors &amp; Embedded Systems</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 ACT 03 // PROJECTS SHOWCASE
+            ============================================================== -->
+            <section id="work" class="section wrap">
+                <div class="section-top">
+                    <div>
+                        <span class="kicker">03 / SILICON, PCB &amp; AUTONOMOUS SYSTEMS</span>
+                        <h2>Engineered builds<span>.</span></h2>
+                    </div>
+                    <div class="filter-row">
+                        <button type="button" class="pill-filter p-filter active" data-filter="all">All (6)</button>
+                        <button type="button" class="pill-filter p-filter" data-filter="vlsi">RTL &amp; Architecture</button>
+                        <button type="button" class="pill-filter p-filter" data-filter="pcb">PCB CAD</button>
+                        <button type="button" class="pill-filter p-filter" data-filter="uav">UAV &amp; RF</button>
+                    </div>
+                </div>
+
+                <article class="flagship-card glass-panel proj-trigger" data-category="vlsi" data-project-id="cpu">
+                    <div class="flagship-visual">
+                        <img src="images/8BITCPUJPG.jpg" alt="8-Bit CPU Logic Schematic Architecture">
+                        <span class="flag-badge">FLAGSHIP · 2026 · IN PROGRESS</span>
+                    </div>
+                    <div class="flagship-content">
+                        <span class="kicker">RTL ARCHITECTURE → PHYSICAL DESIGN TARGET</span>
+                        <h3>8-Bit Custom CPU Design from Scratch</h3>
+                        <p>Designing a complete 8-bit processor from first principles in Verilog HDL—starting from truth tables, Boolean algebra, and Karnaugh-map logic minimization to construct a modular ALU, Program Counter, Register File, Instruction Decoder, and Control Sequencer.</p>
+
+                        <div class="flag-specs">
+                            <div><small>HDL &amp; VERIFICATION</small><strong>Verilog HDL + Testbenches</strong></div>
+                            <div><small>LOGIC DESIGN</small><strong>K-Map ALU + Control FSM</strong></div>
+                            <div><small>PD NEXT MILESTONE</small><strong>RTL → GDSII Synthesis &amp; STA</strong></div>
+                        </div>
+
+                        <div class="flag-footer">
+                            <span class="mono-ice">Click to inspect signal flow, ISA &amp; RTL-to-GDSII roadmap →</span>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="projects-grid">
+                    <article class="proj-card glass-panel proj-trigger" data-category="pcb" data-project-id="pcb">
+                        <div class="proj-media">
+                            <img src="images/PCBDESIGNPROJECT.webp" alt="ESP32-C3 4-Layer PCB Layout">
+                            <span class="proj-tag">2026 · 4-LAYER PCB</span>
+                        </div>
+                        <div class="proj-body">
+                            <small>KICAD · EASYEDA · PHYSICAL LAYOUT</small>
+                            <h3>ESP32-C3 4-Layer Multi-Sensor PCB</h3>
+                            <p>Custom 4-layer Sig-GND-PWR-Sig PCB integrating multi-sensor I/O, clean power decoupling, RF keep-out rules, DRC compliance, and fabrication Gerbers.</p>
+                        </div>
+                    </article>
+
+                    <article class="proj-card glass-panel proj-trigger" data-category="uav" data-project-id="drone">
+                        <div class="proj-media">
+                            <img src="images/AUTONOMUSDRONEPNG.png" alt="Autonomous Surveillance Drone">
+                            <span class="proj-tag">2025 · NIDAR FINALIST</span>
+                        </div>
+                        <div class="proj-body">
+                            <small>AUTONOMOUS AVIONICS · FPV</small>
+                            <h3>Autonomous Surveillance Drone</h3>
+                            <p>FPV-enabled autonomous quadcopter built for NIDAR combining GPS, flight controller, BLDC/ESCs, and iterative field PID tuning.</p>
+                        </div>
+                    </article>
+
+                    <article class="proj-card glass-panel proj-trigger" data-category="uav" data-project-id="vtol">
+                        <div class="proj-media">
+                            <img src="images/VTOLPNG.png" alt="Hybrid VTOL Quadplane">
+                            <span class="proj-tag">HYBRID VTOL</span>
+                        </div>
+                        <div class="proj-body">
+                            <small>HYBRID UAV ARCHITECTURE</small>
+                            <h3>Hybrid VTOL Quadplane UAV</h3>
+                            <p>Vertical takeoff lift rotors integrated with fixed-wing forward-flight cruise avionics, Pixhawk stabilization, and power distribution.</p>
+                        </div>
+                    </article>
+
+                    <article class="proj-card glass-panel proj-trigger" data-category="uav" data-project-id="rcplane">
+                        <div class="proj-media">
+                            <img src="images/RCPLANEJPEG.jpg" alt="RC Aircraft F-22 Raptor Model">
+                            <span class="proj-tag">2025 · FIXED-WING</span>
+                        </div>
+                        <div class="proj-body">
+                            <small>AERODYNAMICS &amp; RF CONTROL</small>
+                            <h3>RC Aircraft — F-22 Raptor Model</h3>
+                            <p>Custom fixed-wing airframe modeled after the F-22 Raptor with balanced center of gravity, elevon mixing, and 2.4GHz RF telemetry.</p>
+                        </div>
+                    </article>
+
+                    <article class="proj-card glass-panel proj-trigger" data-category="pcb" data-project-id="gesture">
+                        <div class="proj-media">
+                            <img src="images/GESTURECONTROLCARWEBP.webp" alt="Gesture Controlled Car">
+                            <span class="proj-tag">EMBEDDED RF</span>
+                        </div>
+                        <div class="proj-body">
+                            <small>ESP32 · ARDUINO · NRF24L01</small>
+                            <h3>Gesture Controlled Wireless Car</h3>
+                            <p>Wearable tilt-sensing transmitter glove linked over 2.4GHz NRF24L01 transceivers to an ESP32/Arduino motor-control chassis.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 ACT 04 // ELECTRONICS SIMULATION LAB + CIRCUIT GAME + VLSI QUIZ
+            ============================================================== -->
+            <section id="sim-lab" class="section wrap">
+                <div class="section-top">
+                    <div>
+                        <span class="kicker">04 / INTERACTIVE ELECTRONICS, GAME &amp; QUIZ</span>
+                        <h2>Electronics sim lab &amp; arena<span>.</span></h2>
+                    </div>
+                </div>
+
+                <div class="studio-shell glass-panel">
+                    <div class="studio-tabs">
+                        <button type="button" class="sim-tab" data-sim="0" aria-pressed="true">01 · RC Circuit Simulator</button>
+                        <button type="button" class="sim-tab" data-sim="1" aria-pressed="false">02 · Logic Cracker Game</button>
+                        <button type="button" class="sim-tab" data-sim="2" aria-pressed="false">03 · VLSI &amp; PD Quiz</button>
+                    </div>
+                    <div id="sim-stage" class="studio-stage"></div>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 ACT 04B // PROGRAMMING TEST & ALGORITHM VISUALIZER
+            ============================================================== -->
+            <section id="code-lab" class="section wrap">
+                <div class="section-top">
+                    <div>
+                        <span class="kicker">05 / PROGRAMMING TEST &amp; LIVE VISUALIZATION</span>
+                        <h2>Code test &amp; algorithm visualizer<span>.</span></h2>
+                    </div>
+                </div>
+
+                <div class="studio-shell glass-panel">
+                    <div class="studio-tabs">
+                        <button type="button" class="code-tab" data-code="0" aria-pressed="true">01 · Bitwise Register Test (C)</button>
+                        <button type="button" class="code-tab" data-code="1" aria-pressed="false">02 · FSM 1011 Detector (Verilog)</button>
+                        <button type="button" class="code-tab" data-code="2" aria-pressed="false">03 · Binary Search (C++ / DSA)</button>
+                    </div>
+                    <div id="code-stage" class="studio-stage"></div>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 ACT 05 // EDA & PHYSICAL DESIGN STUDIO
+            ============================================================== -->
+            <section id="studio" class="section wrap">
+                <div class="section-top">
+                    <div>
+                        <span class="kicker">05 / INTERACTIVE SILICON &amp; EDA CONSOLE</span>
+                        <h2>EDA &amp; timing studio<span>.</span></h2>
+                    </div>
+                </div>
+
+                <div class="studio-shell glass-panel">
+                    <div class="studio-tabs">
+                        <button type="button" class="studio-tab" data-tool="0" aria-pressed="true">01 · APR Flow Console</button>
+                        <button type="button" class="studio-tab" data-tool="1" aria-pressed="false">02 · STA Timing Analyzer</button>
+                        <button type="button" class="studio-tab" data-tool="2" aria-pressed="false">03 · 8-Bit CPU Verilog Lab</button>
+                        <button type="button" class="studio-tab" data-tool="3" aria-pressed="false">04 · 3D GDSII Layer Stack</button>
+                        <button type="button" class="studio-tab" data-tool="4" aria-pressed="false">05 · 8-Bit CPU Waveform</button>
+                    </div>
+                    <div id="studio-stage" class="studio-stage"></div>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 ACT 06 // INTERACTIVE SKILLS DIE MAP & CAPABILITY MATRIX
+            ============================================================== -->
+            <section id="skills" class="section wrap">
+                <span class="kicker">06 / FULL-STACK HARDWARE &amp; SILICON SKILLS</span>
+                <h2 class="section-h2">Interactive skills routing map<span>.</span></h2>
+
+                <div class="skills-map-wrap">
+                    <div class="die-board glass-panel">
+                        <svg viewBox="0 0 640 460" preserveAspectRatio="none" aria-hidden="true">
+                            <g data-trace="1"><path d="M320 230H210L110 130V78"/><path d="M320 230H210L110 130V78" class="trace-pulse"/></g>
+                            <g data-trace="2"><path d="M320 230V78"/><path d="M320 230V78" class="trace-pulse"/></g>
+                            <g data-trace="3"><path d="M320 230H430L530 130V78"/><path d="M320 230H430L530 130V78" class="trace-pulse"/></g>
+                            <g data-trace="4"><path d="M320 230H210L110 330V382"/><path d="M320 230H210L110 330V382" class="trace-pulse"/></g>
+                            <g data-trace="5"><path d="M320 230V382"/><path d="M320 230V382" class="trace-pulse"/></g>
+                            <g data-trace="6"><path d="M320 230H430L530 330V382"/><path d="M320 230H430L530 330V382" class="trace-pulse"/></g>
+                        </svg>
+
+                        <button type="button" class="ic-node center-ic" data-skill="0" aria-pressed="true">VLSI / PD<span>RTL → GDSII</span></button>
+                        <button type="button" class="ic-node" style="left:17%;top:17%;" data-skill="1">ARCH<span>Verilog &amp; CPU</span></button>
+                        <button type="button" class="ic-node" style="left:50%;top:17%;" data-skill="2">PCB CAD<span>KiCad 4-Layer</span></button>
+                        <button type="button" class="ic-node" style="left:83%;top:17%;" data-skill="3">MCU<span>ESP32 &amp; Arduino</span></button>
+                        <button type="button" class="ic-node" style="left:17%;top:83%;" data-skill="4">UAV / RF<span>Avionics &amp; Links</span></button>
+                        <button type="button" class="ic-node" style="left:50%;top:83%;" data-skill="5">TOOLS<span>C++, Python, Linux</span></button>
+                        <button type="button" class="ic-node" style="left:83%;top:83%;" data-skill="6">EXP<span>Tackle &amp; NIDAR</span></button>
+                    </div>
+
+                    <div id="skill-inspector" class="skill-inspector glass-panel" aria-live="polite"></div>
+                </div>
+
+                <div class="skill-tiles-grid">
+                    <div class="skill-tile glass-panel"><span class="skill-logo"><i class="fa-solid fa-microchip"></i></span><div><strong>Verilog HDL</strong><span>RTL &amp; Testbenches</span></div></div>
+                    <div class="skill-tile glass-panel"><span class="skill-logo"><i class="fa-solid fa-layer-group"></i></span><div><strong>Physical Design (APR)</strong><span>Floorplan · CTS · Route</span></div></div>
+                    <div class="skill-tile glass-panel"><span class="skill-logo"><i class="fa-solid fa-wave-square"></i></span><div><strong>Static Timing (STA)</strong><span>Setup · Hold · Skew</span></div></div>
+                    <div class="skill-tile glass-panel"><span class="skill-logo"><i class="fa-solid fa-diagram-project"></i></span><div><strong>Boolean &amp; K-Maps</strong><span>ISA · ALU · FSM</span></div></div>
+                    <div class="skill-tile glass-panel"><span class="skill-logo"><i class="fa-solid fa-bezier-curve"></i></span><div><strong>KiCad &amp; EasyEDA</strong><span>4-Layer PCB &amp; DRC</span></div></div>
+                    <div class="skill-tile glass-panel"><i class="devicon-cplusplus-plain colored skill-dev"></i><div><strong>C / C++</strong><span>Embedded &amp; Firmware</span></div></div>
+                    <div class="skill-tile glass-panel"><i class="devicon-python-plain colored skill-dev"></i><div><strong>Python</strong><span>Scripting &amp; Automation</span></div></div>
+                    <div class="skill-tile glass-panel"><i class="devicon-matlab-plain colored skill-dev"></i><div><strong>MATLAB</strong><span>Signals &amp; Modeling</span></div></div>
+                    <div class="skill-tile glass-panel"><i class="devicon-arduino-plain colored skill-dev"></i><div><strong>Arduino &amp; ESP32</strong><span>IoT &amp; Wireless RF</span></div></div>
+                    <div class="skill-tile glass-panel"><i class="devicon-raspberrypi-plain colored skill-dev"></i><div><strong>Raspberry Pi</strong><span>Edge Hardware</span></div></div>
+                    <div class="skill-tile glass-panel"><i class="devicon-linux-plain skill-dev"></i><div><strong>Ubuntu Linux</strong><span>EDA Shell &amp; Workflows</span></div></div>
+                    <div class="skill-tile glass-panel"><i class="devicon-git-plain colored skill-dev"></i><div><strong>Git &amp; Fusion 360</strong><span>Version Control · 3D CAD</span></div></div>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 ACT 07 // VERIFIED CREDENTIALS (17)
+            ============================================================== -->
+            <section id="credentials" class="section wrap">
+                <div class="section-top">
+                    <div>
+                        <span class="kicker">07 / VERIFIED CREDENTIALS (17)</span>
+                        <h2>Certifications &amp; training<span>.</span></h2>
+                    </div>
+                    <div class="filter-row">
+                        <button type="button" class="pill-filter c-filter active" data-filter="all">All (17)</button>
+                        <button type="button" class="pill-filter c-filter" data-filter="core">VLSI &amp; PCB</button>
+                        <button type="button" class="pill-filter c-filter" data-filter="embedded">Embedded &amp; UAV</button>
+                        <button type="button" class="pill-filter c-filter" data-filter="software">Python, AI &amp; Cyber</button>
+                    </div>
+                </div>
+
+                <div class="cert-grid">
+                    <div class="cert-card glass-panel" data-category="core" data-pdf="KRISHNA VERMA_Micro_Learning_Module_Certificate.pdf" data-title="Introduction to Semiconductors"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>Introduction to Semiconductors</h3><p>Intel, MeitY &amp; India Semiconductor Mission</p></div></div>
+                    <div class="cert-card glass-panel" data-category="core" data-pdf="semiconductor maven silicon.pdf" data-title="Semiconductors: VLSI & Embedded Systems"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>Semiconductors: VLSI &amp; Embedded Systems</h3><p>Maven Silicon</p></div></div>
+                    <div class="cert-card glass-panel" data-category="core" data-pdf="VLSI certificate.pdf" data-title="VLSI for Beginners"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>VLSI for Beginners</h3><p>NIELIT Calicut (MeitY)</p></div></div>
+                    <div class="cert-card glass-panel" data-category="core" data-pdf="altium pcb designing course.pdf" data-title="PCB Basic Design Course"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>PCB Basic Design Course</h3><p>Altium Education</p></div></div>
+                    <div class="cert-card glass-panel" data-category="core" data-pdf="pcb design anna certificate.pdf" data-title="Fundamentals of PCB Design Workshop"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>Fundamentals of PCB Design Workshop</h3><p>MIT, Anna University</p></div></div>
+                    <div class="cert-card glass-panel" data-category="embedded" data-pdf="EMBEDDED SYSTEM E CERTIFICATE.pdf" data-title="Embedded Systems for Beginners"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>Embedded Systems for Beginners</h3><p>NIELIT Calicut (MeitY)</p></div></div>
+                    <div class="cert-card glass-panel" data-category="embedded" data-pdf="nidar certificate.pdf" data-title="NIDAR PR1 Final Mission"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>NIDAR PR1 Final Mission</h3><p>MeitY &amp; Drone Federation of India</p></div></div>
+                    <div class="cert-card glass-panel" data-category="embedded" data-pdf="IOT Gems 8.0 Hands-on Training on Drone Technologies.pdf" data-title="IoT Gems 8.0: Drone Technologies"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>IoT Gems 8.0: Drone Technologies</h3><p>Hands-on Hardware Training</p></div></div>
+                    <div class="cert-card glass-panel" data-category="software" data-pdf="oracle certificate.pdf" data-title="OCI 2025 Certified Generative AI Professional"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>OCI 2025 Generative AI Professional</h3><p>Oracle Cloud Infrastructure</p></div></div>
+                    <div class="cert-card glass-panel" data-category="software" data-pdf="infosys spring python data base.pdf" data-title="Python Programming & Data Science"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>Python Programming &amp; Data Science</h3><p>Infosys Springboard</p></div></div>
+                    <div class="cert-card glass-panel" data-category="software" data-pdf="INFOSYS HTML-5.pdf" data-title="HTML5 - The Language"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>HTML5 — The Language</h3><p>Infosys Springboard</p></div></div>
+                    <div class="cert-card glass-panel" data-category="software" data-pdf="udmey python.pdf" data-title="Python Programming Certification"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>Python Programming Certification</h3><p>Udemy</p></div></div>
+                    <div class="cert-card glass-panel" data-category="software" data-pdf="IBMDesign20250913-30-uznqb7.pdf" data-title="IBM Enterprise Design Thinking"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>IBM Enterprise Design Thinking</h3><p>IBM SkillsBuild</p></div></div>
+                    <div class="cert-card glass-panel" data-category="software" data-pdf="KRSHNA_VERMA_TCS CERTIFICATE.pdf" data-title="TCS Professional Certification"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>TCS Professional Certification</h3><p>Tata Consultancy Services (TCS)</p></div></div>
+                    <div class="cert-card glass-panel" data-category="software" data-pdf="CISO CYBERSECURITY CERTIFICATE.pdf" data-title="CISO Cybersecurity Certification"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>CISO Cybersecurity Certification</h3><p>Cybersecurity Credential</p></div></div>
+                    <div class="cert-card glass-panel" data-category="software" data-pdf="Introduction_to_Cybersecurity_certificate.pdf" data-title="Introduction to Cybersecurity"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>Introduction to Cybersecurity</h3><p>Cisco Networking Academy</p></div></div>
+                    <div class="cert-card glass-panel" data-category="software" data-pdf="BEN 10 X CERTIFICATION WORKSHOOP.pdf" data-title="Be10x AI Certification Workshop"><div class="cert-thumb"><span class="cert-badge">VERIFIED</span><canvas class="pdf-preview-canvas"></canvas></div><div class="cert-body"><h3>Be10x AI Certification Workshop</h3><p>Technical Workshop Credential</p></div></div>
+                </div>
+            </section>
+
+            <!-- ==============================================================
+                 ACT 08 // PORTRAIT & CONTACT
+            ============================================================== -->
+            <section id="contact" class="section wrap">
+                <div class="contact-hero-grid">
+                    <div class="portrait-box glass-panel">
+                        <div class="portrait-frame">
+                            <img src="images/KVIMAGE.png" alt="Krishna Verma">
+                        </div>
+                        <div class="portrait-meta">
+                            <h3>Krishna Verma</h3>
+                            <p>Kanpur, Uttar Pradesh, India</p>
+                            <div class="social-row">
+                                <a href="https://github.com/KrishnaLabs" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> KrishnaLabs</a>
+                                <a href="https://www.linkedin.com/in/krishna-verma24" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-panel glass-panel">
+                        <span class="kicker">08 / DIRECT UPLINK</span>
+                        <h2>Open to Semiconductor &amp; Physical Design roles<span>.</span></h2>
+                        <p>Seeking internships and entry-level roles in Physical Design (APR), RTL-to-GDSII, Process / Equipment Engineering, and Digital Hardware.</p>
+
+                        <div class="email-strip">
+                            <a href="mailto:krishnav9219@gmail.com" class="big-email">krishnav9219@gmail.com</a>
+                            <button type="button" id="copy-email-btn" class="nav-chip"><i class="fa-regular fa-copy"></i> <span>Copy</span></button>
+                            <a href="tel:+919219222815" class="nav-chip"><i class="fa-solid fa-phone"></i> +91 9219222815</a>
+                        </div>
+
+                        <div class="qa-chips">
+                            <button type="button" class="qa-chip" data-qa="vlsi">Why Core VLSI?</button>
+                            <button type="button" class="qa-chip" data-qa="cpu">8-Bit CPU Specs?</button>
+                            <button type="button" class="qa-chip" data-qa="tackle">Tackle Studios Role?</button>
+                        </div>
+                        <div id="qa-answer" class="qa-answer" hidden></div>
+
+                        <form id="contact-form" class="uplink-form" action="https://formspree.io/f/mpppanko" method="POST">
+                            <input type="hidden" name="form_type" value="Krishna Verma Portfolio Contact">
+                            <div class="form-row-2">
+                                <input type="text" name="name" placeholder="Your Full Name" required>
+                                <input type="email" name="email" placeholder="Your Email Address" required>
+                            </div>
+                            <input type="text" name="subject" placeholder="Subject (e.g., Physical Design / APR / Process Role)" required>
+                            <textarea name="message" rows="3" placeholder="Write your message..." required></textarea>
+                            <div class="form-actions">
+                                <button type="submit" id="contact-submit-btn" class="btn-solid">
+                                    <i class="fa-solid fa-paper-plane"></i> Transmit Message
+                                </button>
+                                <button type="button" class="btn-ghost" onclick="openResumeModal(event)">
+                                    <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+                                </button>
+                            </div>
+                            <p id="contact-status" class="form-status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="wrap site-footer">
+            <span class="mono-dim">© 2026 KRISHNA VERMA · PSIT KANPUR · SILICON &amp; PHYSICAL DESIGN</span>
+            <a href="#home" class="mono-dim">BACK TO TOP ↑</a>
+        </footer>
+    </div>
+
+    <!-- ======================================================================
+         ONE-CLICK RECRUITER / ATS DATASHEET MODE
+    ====================================================================== -->
+    <main id="recruiter-view" class="wrap recruiter-view" hidden>
+        <div class="r-header glass-panel">
+            <div class="r-photo">
+                <img src="images/KVIMAGE.png" alt="Krishna Verma">
+            </div>
+            <div>
+                <span class="kicker">B.TECH ECE · PSIT KANPUR · CLASS OF 2027</span>
+                <h1>Krishna Verma</h1>
+                <p>Target Roles: Physical Design / APR Engineer | Process Engineer | Equipment Engineer | Process Integration Engineer</p>
+                <div class="r-links">
+                    <a href="mailto:krishnav9219@gmail.com">krishnav9219@gmail.com</a>
+                    <span>·</span>
+                    <a href="tel:+919219222815">+91 9219222815</a>
+                    <span>·</span>
+                    <a href="https://github.com/KrishnaLabs" target="_blank" rel="noopener noreferrer">GitHub (KrishnaLabs) ↗</a>
+                    <span>·</span>
+                    <a href="https://www.linkedin.com/in/krishna-verma24" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                </div>
+            </div>
+            <div class="r-cta-col">
+                <button type="button" class="btn-solid" onclick="openResumePreview(event)">
+                    <i class="fa-regular fa-file-pdf"></i> View Resume PDF
+                </button>
+            </div>
+        </div>
+
+        <div class="r-grid">
+            <div class="glass-panel r-col">
+                <small class="r-label">EXPERIENCE &amp; ACTIVE TRAINING</small>
+                <h3>Jr Project Associate — IoT &amp; Embedded Systems</h3>
+                <p>Tackle Studios · Jul 2025 – Feb 2026 · Component datasheet evaluation, embedded hardware research &amp; technical documentation.</p>
+                <h3 style="margin-top:12px;">ChipCraft — VLSI Placement Program</h3>
+                <p>Physics Wallah (PW) · Ongoing 2026 · Physical Design (APR), Verilog HDL, RTL-to-GDSII &amp; STA readiness.</p>
+
+                <small class="r-label">EDUCATION</small>
+                <h3>B.Tech — Electronics &amp; Communication Engineering</h3>
+                <p>PSIT Kanpur · 2023–2027 · CGPA 7.5/10</p>
+
+                <small class="r-label">CORE TECHNICAL STACK</small>
+                <ul class="r-list">
+                    <li><strong>Digital &amp; VLSI:</strong> Verilog HDL, Boolean Algebra, K-Maps, FSMs, Custom ISA/ALU/Datapath, RTL-to-GDSII Flow, STA Concepts</li>
+                    <li><strong>PCB &amp; Hardware CAD:</strong> KiCad, EasyEDA, Altium Basics, 4-Layer Stackups, DRC/ERC, Gerber Generation</li>
+                    <li><strong>Embedded &amp; Tools:</strong> ESP32, Arduino, Raspberry Pi, C++, Python, Linux, MATLAB, Fusion 360, Git</li>
+                </ul>
+
+                <small class="r-label">ACHIEVEMENTS</small>
+                <ul class="r-list">
+                    <li><strong>NIDAR PR1 Finalist:</strong> Autonomous UAV Competition (MeitY &amp; Drone Federation of India)</li>
+                    <li><strong>SIH 2025 Participant</strong> &amp; <strong>17 Verified Certifications</strong> (NIELIT MeitY, Intel/ISM, Maven Silicon, Oracle OCI)</li>
+                </ul>
+            </div>
+
+            <div class="glass-panel r-col">
+                <small class="r-label">ENGINEERING PROJECTS (CLICK FOR CASE STUDY)</small>
+                <div class="r-projects">
+                    <button type="button" data-project-id="cpu"><strong>8-Bit Custom CPU Design from Scratch ↗</strong><span>Verilog HDL · Custom ISA · K-Map ALU &amp; RTL→GDSII Target</span></button>
+                    <button type="button" data-project-id="pcb"><strong>ESP32-C3 4-Layer Multi-Sensor PCB ↗</strong><span>KiCad · EasyEDA · 4-Layer Sig-GND-PWR-Sig · Fabrication Gerbers</span></button>
+                    <button type="button" data-project-id="drone"><strong>Autonomous Surveillance Drone (NIDAR) ↗</strong><span>Flight Controller · GPS · FPV · PID Stabilization</span></button>
+                    <button type="button" data-project-id="vtol"><strong>Hybrid VTOL Quadplane UAV ↗</strong><span>Vertical Lift + Fixed-Wing Cruise · Custom Power Distribution</span></button>
+                    <button type="button" data-project-id="rcplane"><strong>RC Aircraft — F-22 Raptor Model ↗</strong><span>Fixed-Wing Airframe · 2.4GHz RF · Servo Control</span></button>
+                    <button type="button" data-project-id="gesture"><strong>Gesture Controlled Car (ESP32 &amp; NRF) ↗</strong><span>Hand-Gesture Transmitter &amp; 2.4GHz Wireless Receiver</span></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======================================================================
+         MODALS
+    ====================================================================== -->
+    <div id="case-modal" class="modal-backdrop">
+        <div class="modal-box modal-large glass-panel">
+            <div class="modal-bar">
+                <small id="case-eyebrow">CASE STUDY</small>
+                <button type="button" class="modal-close" onclick="closeModals()" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-content">
+                <h2 id="case-title">Project Title</h2>
+                <p id="case-summary" class="case-summary"></p>
+
+                <div class="signal-flow-box">
+                    <small>SYSTEM ARCHITECTURE · SIGNAL FLOW</small>
+                    <div id="case-flow" class="flow-nodes"></div>
+                </div>
+
+                <div class="case-notes-grid">
+                    <div><h4>Objective</h4><p id="case-obj"></p></div>
+                    <div><h4>My Contribution</h4><p id="case-role"></p></div>
+                    <div><h4>Hardware &amp; Stack</h4><p id="case-parts"></p></div>
+                    <div><h4>Key Engineering Challenge</h4><p id="case-challenge"></p></div>
+                    <div><h4>Verification &amp; Testing</h4><p id="case-test"></p></div>
+                    <div><h4>Next Physical Design / Iteration</h4><p id="case-next"></p></div>
+                </div>
+
+                <div class="modal-foot">
+                    <a id="case-repo" href="https://github.com/KrishnaLabs" target="_blank" rel="noopener noreferrer" class="btn-solid">
+                        <i class="fab fa-github"></i> View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Silicon AI Assistant -->
+    <button type="button" id="ai-fab" class="ai-fab" title="Ask Krishna's Silicon AI">
+        <i class="fa-solid fa-robot"></i><span>Ask Krishna AI</span>
+    </button>
+    <aside id="ai-drawer" class="ai-drawer glass-panel" hidden>
+        <div class="ai-head">
+            <span class="mono-ice"><i class="fa-solid fa-sparkles"></i> SILICON AI // PORTFOLIO GUIDE</span>
+            <button type="button" id="ai-close" aria-label="Close">&times;</button>
+        </div>
+        <div id="ai-log" class="ai-log">
+            <div class="ai-msg bot">Hi! I'm Krishna's Silicon Assistant. Ask me about his <strong>8-Bit CPU</strong>, <strong>Physical Design (APR)</strong>, <strong>4-Layer PCB</strong>, <strong>NIDAR Drone</strong>, or <strong>Resume</strong>.</div>
+        </div>
+        <div class="ai-pills">
+            <button type="button" data-q="cpu">8-Bit CPU?</button>
+            <button type="button" data-q="vlsi">Why PD / APR?</button>
+            <button type="button" data-q="drone">NIDAR Drone?</button>
+            <button type="button" data-q="resume">Open Resume</button>
+        </div>
+        <form id="ai-form" class="ai-form">
+            <input type="text" id="ai-input" placeholder="Ask anything..." autocomplete="off">
+            <button type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </aside>
+
+    <div id="cert-modal" class="modal-backdrop">
+        <div class="modal-box modal-large glass-panel">
+            <div class="modal-bar">
+                <small>DOCUMENT VIEWER</small>
+                <button type="button" class="modal-close" onclick="closeModals()" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-content">
+                <h3 id="c-modal-title">Document</h3>
+                <div class="cert-frame-wrap">
+                    <iframe id="c-modal-iframe" src="" title="PDF Viewer"></iframe>
+                </div>
+                <div class="modal-foot">
+                    <a id="c-modal-open" href="#" target="_blank" rel="noopener noreferrer" class="btn-solid">
+                        Open / Download PDF <i class="fa-solid fa-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="resume-modal" class="modal-backdrop">
+        <div class="modal-box glass-panel">
+            <div class="modal-bar">
+                <small>RESUME ACCESS</small>
+                <button type="button" class="modal-close" onclick="closeModals()" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-content">
+                <h3>Request or Download Resume</h3>
+                <p class="modal-sub">Leave your details to notify Krishna Verma, or open the local PDF directly below.</p>
+                <form id="resume-form" class="uplink-form" action="https://formspree.io/f/mpppanko" method="POST">
+                    <input type="hidden" name="form_type" value="Krishna Verma Resume Request">
+                    <input type="text" name="name" placeholder="Your Name / Company" required>
+                    <input type="email" name="email" placeholder="Your Email Address" required>
+                    <textarea name="message" rows="3" placeholder="Role / Purpose" required></textarea>
+                    <div class="form-actions">
+                        <button type="submit" id="resume-submit-btn" class="btn-solid">
+                            <i class="fa-solid fa-file-arrow-down"></i> Submit &amp; Download
+                        </button>
+                        <button type="button" class="btn-ghost" onclick="openResumePreview(event)">
+                            Preview Local PDF
+                        </button>
+                    </div>
+                    <p id="resume-status" class="form-status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="cmd-modal" class="modal-backdrop">
+        <div class="modal-box glass-panel">
+            <div class="modal-bar">
+                <small>COMMAND PALETTE (CTRL + K)</small>
+                <button type="button" class="modal-close" onclick="closeModals()" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-content">
+                <input type="search" id="cmd-input" class="cmd-input" placeholder="Jump to sections, sim lab, games, quiz, or resume...">
+                <div id="cmd-results" class="cmd-results"></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
